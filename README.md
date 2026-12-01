@@ -50,3 +50,7 @@ make run
 
 
 ![Démo de Flappy Bird - design environement](IMG-VIDEO_MD/flappy_Z3wEWMINq6.gif)
+
+- Gestion des bonus et des accessoires du jeu, ajout du menu et récolte des pièces
+
+![Démo de Flappy Bird - design environement](IMG-VIDEO_MD/flappy_GLHEHnDXKe.gif)

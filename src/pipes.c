@@ -6,8 +6,8 @@ Pipe CreerPipe(int larg_ecran)
     Pipe pipes;
     pipes.x = larg_ecran;
     pipes.HtrouY = 250;
-    pipes.largTu = 140;
-    pipes.trouHaut = 130;
+    pipes.largTu = 55;
+    pipes.trouHaut = 160;
     pipes.vitesseD = 2.0f; 
  return pipes; 
 }

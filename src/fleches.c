@@ -5,7 +5,8 @@ Fleche CreerFleche(int colonne, int nbColonnes, int larg_ecran)
 {
     Fleche fleche;
     int largCol = larg_ecran / nbColonnes;
-    fleche.posi = (Vector2){ colonne * largCol + GetRandomValue(10, largCol - 10), GetRandomValue(-600, -50) };
+    //fleche.posi = (Vector2){ colonne * largCol + GetRandomValue(10, largCol - 10), GetRandomValue(-600, -50) };
+    fleche.posi = (Vector2){ colonne * largCol + largCol / 2 + GetRandomValue(-20, 20), GetRandomValue(-900, -50) };
     fleche.vitesseCh = GetRandomValue(200, 350);
     return fleche;
 }
