@@ -79,7 +79,9 @@ int main(void)
     float tempsMort = 0;  
     float tempsTremble = 0; 
     float yAvant = 0;   
-    float penche = 0;    
+    float penche = 0;   
+    float tempsdu_Plus = 0;              
+    Vector2 posidu_Plus = { 0, 0 };       // +1 apparaît 
     int imageBurger = 0;
     int imageActuelle = 0; 
     int nbPieces = 0;
@@ -446,6 +448,9 @@ int main(void)
                             if (pieces[i].actif && CheckCollisionCircleRec(bird.posi, bird.rayon, pieces[i].rect)) {
                                 pieces[i].actif = false;
                                 nbPieces++;
+
+                                tempsdu_Plus = 0.6f;                               // le +1 vit 0,6 seconde
+                                posidu_Plus = (Vector2){ bird.posi.x, bird.posi.y - 40 };
                             }
                 }
 
@@ -534,9 +539,17 @@ int main(void)
         Rectangle source = { image * largImage, 0, largImage, texActuelle.height };
         Rectangle dest = { bird.posi.x, yOiseau, largImage * Big_bird, texActuelle.height * Big_bird };
         Vector2 centre = { dest.width / 2, dest.height / 2 };
-       
+
+        // l'oiseau penche (monte ou tombe)
+        float cible = (bird.posi.y - yAvant) * 6.0f;
+        if (cible > 60) cible = 60;      // nez pique
+        if (cible < -30) cible = -30;    // tête lève 
+        if (menu.etat != 2) cible = 0;  
+        penche += (cible - penche) * 0.2f;   // tourne leger
+        yAvant = bird.posi.y;
+            
         if (tempsHurt <= 0 || (int)(tempsHurt * 4) % 2 == 0)
-        DrawTexturePro(texActuelle, source, dest, centre, 0, WHITE);
+        DrawTexturePro(texActuelle, source, dest, centre, penche, WHITE);
 
         // les flèches < > à côté de l'oiseau (seulement dans le menu)
         if (menu.etat == 0) {
@@ -587,10 +600,19 @@ int main(void)
                         }
                     }
 
-                    if (tempsX2 > 0) DrawTextEx(Police_Df, "   Coin x2 !", (Vector2){ 100, 80 }, 24, 2, GOLD);
+                    if (tempsX2 > 0) DrawTextEx(Police_Df, "Coins x2 !", (Vector2){ 430, 80 }, 44, 2, GOLD);
                     if (burger.actif) DrawTexturePro(texBurger, (Rectangle){ imageBurger * largB, hautB, largB, hautB }, burger.rect, (Vector2){0,0}, 0, WHITE);
+
+                    // +1 et transparent
+                    if (tempsdu_Plus > 0) {
+                        tempsdu_Plus -= GetFrameTime();
+                        float monte = (0.6f - tempsdu_Plus) * 60;      // monte petit 
+                        DrawTextEx(Police_Df, "+1", (Vector2){ posidu_Plus.x, posidu_Plus.y - monte }, 32, 2, Fade(YELLOW, tempsdu_Plus / 0.6f));
+                    }
             
-                EndMode2D();   // fin tremblement
+                  EndMode2D();   // fin tremblement
+                                 // flash rouge 
+                    if (tempsTremble > 0) DrawRectangle(0, 0, 1000, 800, Fade(RED, tempsTremble));
 
                     for (int i = 0; i < NB_VIES; i++) {
                         Rectangle src = { 0, 0, 32, 32 };      // le coeur plein (1re image)
